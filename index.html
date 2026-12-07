@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111014">
+  <meta name="description" content="DNI-лист сообщества DOGMA STICKERS.">
+  <title>FOGMA | DNI-лист</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #111014;
+      --surface: #17161d;
+      --surface-soft: #1c1a23;
+      --line: #302d39;
+      --text: #eeedf2;
+      --muted: #aaa6b4;
+      --subtle: #777281;
+      --accent: #9b91c0;
+      --accent-soft: rgba(155, 145, 192, .11);
+      --sans: Inter, "Segoe UI", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(ellipse at 50% 0, rgba(111, 96, 151, .13), transparent 39%), var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .page { width: min(100% - 40px, 780px); margin: 0 auto; padding: 30px 0 42px; }
+    .header {
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      padding: 0 1px 18px; border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 11px; font-size: 12px; font-weight: 650; letter-spacing: .13em; }
+    .brand-mark {
+      display: grid; place-items: center; width: 27px; height: 27px;
+      border: 1px solid #5a526f; color: #c4bbdf; font-size: 13px; font-weight: 500;
+      background: rgba(155,145,192,.08);
+    }
+    .header-label { color: var(--subtle); font-size: 10px; letter-spacing: .13em; text-transform: uppercase; }
+    .intro {
+      position: relative; overflow: hidden; margin-top: 28px; padding: 43px 42px 37px;
+      border: 1px solid #393443; background: linear-gradient(125deg, #211e29, #18161e 72%);
+    }
+    .intro::after {
+      content: ""; position: absolute; width: 230px; height: 230px; right: -105px; top: -130px;
+      border: 1px solid rgba(180,168,217,.17); border-radius: 50%;
+      box-shadow: 0 0 0 25px rgba(180,168,217,.025), 0 0 0 52px rgba(180,168,217,.018);
+      pointer-events: none;
+    }
+    .kicker { position: relative; z-index: 1; color: var(--accent); font-size: 10px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
+    h1 { position: relative; z-index: 1; margin: 17px 0 0; font-size: clamp(48px, 9vw, 76px); line-height: .95; font-weight: 760; letter-spacing: .055em; }
+    h1 span { color: #b9afd8; }
+    .subtitle { position: relative; z-index: 1; margin: 13px 0 0; color: #d2cedb; font-size: 13px; font-weight: 550; letter-spacing: .18em; }
+    .intro-copy { position: relative; z-index: 1; max-width: 560px; margin: 27px 0 0; padding-top: 19px; border-top: 1px solid rgba(190,180,220,.15); color: var(--muted); font-size: 14px; line-height: 1.8; }
+    .section { margin-top: 18px; border: 1px solid var(--line); background: rgba(23,22,29,.94); }
+    .section-heading { display: flex; align-items: center; gap: 12px; margin: 0; padding: 18px 22px; border-bottom: 1px solid var(--line); color: #c1b7dd; font-size: 11px; font-weight: 650; letter-spacing: .15em; text-transform: uppercase; }
+    .section-heading::before { content: ""; width: 5px; height: 5px; background: var(--accent); transform: rotate(45deg); }
+    .section-body { padding: 21px 23px 23px; }
+    .copy { margin: 0; color: #cbc8d2; font-size: 14px; line-height: 1.85; }
+    .copy strong { color: var(--text); font-weight: 650; }
+    .criteria { list-style: none; margin: 0; padding: 0; }
+    .criteria li { display: grid; grid-template-columns: 31px 1fr; gap: 12px; padding: 15px 0; border-bottom: 1px solid rgba(255,255,255,.07); }
+    .criteria li:first-child { padding-top: 2px; }
+    .criteria li:last-child { padding-bottom: 2px; border-bottom: 0; }
+    .number { padding-top: 2px; color: var(--accent); font-size: 11px; font-weight: 650; font-variant-numeric: tabular-nums; }
+    .criteria p { margin: 0; color: #d8d5de; font-size: 14px; line-height: 1.75; }
+    .note { margin-top: 20px; padding: 16px 18px; border-left: 2px solid var(--accent); background: var(--accent-soft); }
+    .note p { margin: 0; color: #c9c4d5; font-size: 13px; line-height: 1.8; }
+    .note strong { color: #eeeaf7; font-weight: 650; }
+    .footer { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 23px 1px 0; }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 9px; padding: 11px 14px;
+      border: 1px solid #514a62; color: #d8d1e8; text-decoration: none;
+      font-size: 11px; font-weight: 600; letter-spacing: .06em; transition: .18s ease;
+    }
+    .back-link:hover { border-color: #a99dcf; background: var(--accent-soft); color: #fff; }
+    .footer-name { color: var(--subtle); font-size: 10px; letter-spacing: .12em; text-align: right; }
+    @media (max-width: 600px) {
+      .page { width: min(100% - 24px, 780px); padding-top: 18px; }
+      .brand { font-size: 10px; letter-spacing: .09em; }
+      .header-label { font-size: 8px; letter-spacing: .08em; }
+      .intro { margin-top: 18px; padding: 32px 23px 27px; }
+      .section-heading { padding: 16px 17px; }
+      .section-body { padding: 18px 17px 20px; }
+      .criteria li { grid-template-columns: 25px 1fr; gap: 9px; }
+      .footer { align-items: flex-start; flex-direction: column; }
+      .footer-name { text-align: left; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <div class="brand"><span class="brand-mark">D</span><span>DOGMA STICKERS</span></div>
+      <div class="header-label">Информационная страница</div>
+    </header>
+
+    <section class="intro" aria-labelledby="main-title">
+      <div class="kicker">DOGMA STICKERS</div>
+      <h1 id="main-title">FOG<span>MA</span></h1>
+      <p class="subtitle">DNI-ЛИСТ</p>
+      <p class="intro-copy">На этой странице перечислены взгляды и формы поведения, с которыми администрация DOGMA STICKERS не желает взаимодействовать.</p>
+    </section>
+
+    <section class="section" aria-labelledby="about-title">
+      <h2 class="section-heading" id="about-title">О СПИСКЕ</h2>
+      <div class="section-body">
+        <p class="copy">DNI (Do Not Interact) означает просьбу <strong>не вступать во взаимодействие</strong>. Список обозначает позиции и поведение, которые администрация DOGMA STICKERS считает неприемлемыми для своего сообщества.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="criteria-title">
+      <h2 class="section-heading" id="criteria-title">КРИТЕРИИ</h2>
+      <div class="section-body">
+        <ol class="criteria">
+          <li><span class="number">01</span><p>Гомофобия, трансфобия, ксенофобия, исламофобия и другие формы нетерпимости.</p></li>
+          <li><span class="number">02</span><p>Мизогиния и ненависть к женщинам.</p></li>
+          <li><span class="number">03</span><p>Расизм, сексизм, эйблизм и другие формы дискриминации.</p></li>
+          <li><span class="number">04</span><p>Отрицание или намеренное неуважение чужих местоимений, гендера и идентичности.</p></li>
+          <li><span class="number">05</span><p>Педофилия, сексуализация несовершеннолетних и шутки на тему сексуального насилия.</p></li>
+        </ol>
+        <div class="note">
+          <p>Это также относится к тем, кто <strong>поддерживает, участвует в подобном, терпимо относится к этому или оправдывает</strong> перечисленное поведение.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <!-- Ссылка на официальный Telegram-канал DOGMA STICKERS. -->
+      <a class="back-link" href="https://t.me/DogmaRobloxStickers" target="_blank" rel="noopener noreferrer">← Вернуться в Telegram</a>
+      <div class="footer-name">FOGMA · DOGMA STICKERS</div>
+    </footer>
+  </main>
+</body>
+</html>
